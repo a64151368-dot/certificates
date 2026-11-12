@@ -49,7 +49,7 @@
       z-index: 0;
       pointer-events: none;
       filter: blur(60px);
-      opacity: .9;
+      opacity: .6;
     }
     .aura span {
       position: absolute;
@@ -278,7 +278,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1.5px dashed rgba(123, 92, 240, .28);
+      border: 2px dashed rgba(98, 64, 226, .6);
       animation: spin 60s linear infinite;
     }
     .orbit::after {
@@ -294,7 +294,7 @@
     }
     .orbit.o2 {
       inset: 8% -6%;
-      border-color: rgba(69, 165, 150, .32);
+      border-color: rgba(24, 136, 118, .62);
       animation-duration: 42s;
       animation-direction: reverse;
       transform: rotate(18deg);
@@ -303,7 +303,7 @@
     .orbit.o3 {
       inset: 16% 4%;
       border-style: dotted;
-      border-color: rgba(239, 130, 111, .35);
+      border-color: rgba(222, 84, 62, .62);
       animation-duration: 28s;
     }
     .orbit.o3::after { background: var(--coral); box-shadow: 0 0 12px 3px rgba(239, 130, 111, .5); top: auto; bottom: -5px; left: 50%; width: 9px; height: 9px; }
@@ -799,6 +799,149 @@
         transition-duration: .01ms !important;
       }
     }
+  
+    /* ===== Повний реєстр ===== */
+    .status-wait { background: #ffe6e0; color: #9c3d2a; }
+    .reg-open {
+      display: inline-flex; align-items: center; gap: 10px; flex: none;
+      padding: 7px 18px 7px 8px; border: 0; border-radius: 999px; cursor: pointer;
+      background: var(--purple); color: #fff; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem; text-align: left; line-height: 1.15;
+      box-shadow: 0 10px 22px -10px rgba(123, 92, 240, .9); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+    }
+    .reg-open:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -10px rgba(123, 92, 240, 1); }
+    .reg-open:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .reg-open-sum { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--purple); display: grid; place-items: center; font-size: 1.15rem; font-weight: 900; }
+    .reg-open small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; }
+    .reg-overlay { position: fixed; inset: 0; background: rgba(45, 33, 92, .32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .4s ease; z-index: 1100; }
+    .reg-overlay.open { opacity: 1; pointer-events: auto; }
+    .reg {
+      position: fixed; z-index: 1101; inset: 14px; margin: auto; max-width: 1240px;
+      display: flex; flex-direction: column; overflow: hidden; border-radius: 32px; background: #fbf9ff;
+      box-shadow: 0 40px 90px -30px rgba(60, 40, 140, .55);
+      opacity: 0; transform: translateY(24px) scale(.98); transition: opacity .4s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+    }
+    .reg[hidden] { display: none; }
+    .reg.open { opacity: 1; transform: none; }
+    .reg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px 14px 28px; border-bottom: 2px dashed var(--line); }
+    .reg-head .dh-kicker { display: block; }
+    .reg-head h2 { font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1; color: var(--purple); }
+    .reg-body { flex: 1; overflow-y: auto; padding: 20px clamp(14px, 2.4vw, 28px) 28px; display: flex; flex-direction: column; gap: 18px; scrollbar-color: #c4b5fd transparent; scrollbar-width: thin; user-select: text; min-height: 0; }
+    .reg-body > * { flex: none; }
+    .reg .badge-status::before, .reg .badge-status::after { display: none; }
+    .reg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .reg-kpi { display: flex; flex-direction: column; gap: 6px; justify-content: center; padding: 12px 16px; border-radius: 22px; background: #fff; border: 1px solid #ece6fb; font-size: .86rem; font-weight: 700; color: var(--muted); }
+    .reg-kpi b { color: var(--ink); }
+    .reg-kpi.main { background: var(--purple-soft); border-color: transparent; }
+    .reg-kpi.main b { font-size: 2rem; font-weight: 900; line-height: 1; color: var(--purple); }
+    .reg-kpi .badge-status { padding: 4px 12px 5px; font-size: .78rem; }
+    .reg-sums { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }
+    .reg-sum { padding: 16px 18px; border-radius: 24px; background: #fff; border: 1px solid #ece6fb; display: flex; flex-direction: column; gap: 9px; }
+    .reg-sum h3 { font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .reg-bar { display: grid; grid-template-columns: minmax(46px, auto) minmax(40px, 1fr) auto; align-items: center; gap: 10px; font-size: .86rem; font-weight: 700; }
+    .reg-sum:last-child .reg-bar { grid-template-columns: 178px minmax(30px, 1fr) auto; }
+    .reg-bar-label { color: var(--ink); font-weight: 800; }
+    .reg-bar-track { height: 10px; border-radius: 999px; background: #f1edfb; overflow: hidden; }
+    .reg-bar-track i { display: block; height: 100%; border-radius: 999px; background: var(--c); }
+    .reg-bar-val { color: var(--muted); white-space: nowrap; font-size: .8rem; }
+    .reg-bar-val b { color: var(--ink); font-size: .95rem; }
+    .reg-bar-val em { font-style: normal; color: #9c3d2a; }
+    .reg-table-wrap { border-radius: 24px; background: #fff; border: 1px solid #ece6fb; overflow: hidden; }
+    .reg-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .reg-table thead th { position: sticky; top: 0; text-align: left; padding: 11px 12px; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: #f6f2fe; }
+    .reg-table td { padding: 10px 12px; vertical-align: top; border-top: 1px solid #f1edfb; line-height: 1.35; }
+    .reg-year th { text-align: left; padding: 9px 12px; background: #faf8ff; border-top: 2px solid var(--line); font-size: .82rem; font-weight: 800; color: var(--muted); }
+    .reg-year th span { display: inline-block; margin-right: 8px; padding: 2px 12px; border-radius: 999px; background: var(--purple); color: #fff; font-weight: 900; }
+    .r-n { color: var(--muted); font-weight: 800; width: 34px; }
+    .r-date { white-space: nowrap; font-weight: 800; }
+    .r-title b { display: block; font-weight: 800; }
+    .r-title span, .r-h span { display: block; color: var(--muted); font-size: .8rem; }
+    .r-doc { font-size: .8rem; color: var(--muted); max-width: 190px; overflow-wrap: anywhere; }
+    .r-cat { font-weight: 700; white-space: nowrap; }
+    .r-cat i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+    .r-h { white-space: nowrap; }
+    .r-st .badge-status { padding: 4px 11px 5px; font-size: .76rem; line-height: 1.25; }
+    .r-st { width: 150px; }
+    .reg-kpi .badge-status { line-height: 1.25; }
+    .reg-table tfoot th { padding: 13px 12px; text-align: left; background: var(--purple-soft); font-weight: 900; color: var(--ink); }
+    .reg-note { font-size: .8rem; color: var(--muted); font-weight: 600; }
+    @media (max-width: 900px) {
+      .reg-sums { grid-template-columns: 1fr; }
+      .reg-table thead { display: none; }
+      .reg-table, .reg-table tbody, .reg-table tfoot, .reg-table tr, .reg-table td, .reg-table th { display: block; }
+      .reg-table tbody tr:not(.reg-year) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; padding: 12px 14px; border-top: 1px solid #f1edfb; }
+      .reg-table td { padding: 0; border: 0; }
+      .reg-table td[data-l]::before { content: attr(data-l); display: block; font-size: .66rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+      .r-n { display: none !important; }
+      .r-title { grid-column: 1 / -1; grid-row: 1; }
+      .r-doc { max-width: none; }
+      .r-cat { white-space: normal; }
+      .r-h span { display: inline; margin-left: 6px; }
+    }
+    @media (max-width: 600px) {
+      .reg { inset: 6px; border-radius: 24px; }
+      .reg-open { padding: 5px 12px 5px 5px; font-size: .8rem; }
+      .reg-open small { display: none; }
+      .reg-open-sum { width: 28px; height: 28px; }
+      .reg-bar, .reg-sum:last-child .reg-bar { grid-template-columns: 1fr auto; }
+      .reg-bar-track { grid-column: 1 / -1; grid-row: 2; }
+      .brand-pill { display: none; }
+    }
+  
+    /* ===== Більші плашки напрямів і акцентний центр ===== */
+    .cloud-card { width: 280px; height: 112px; transform: translate(-50%, -50%); animation-name: card-in2; }
+    @keyframes card-in2 { from { opacity: 0; margin-top: 14px; } to { opacity: 1; margin-top: 0; } }
+    .cloud-card-inner {
+      gap: 16px; padding: 12px 22px 12px 14px; border-radius: 56px;
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 58%, color-mix(in srgb, var(--c) 9%, #ffffff) 100%);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      border: 2px solid color-mix(in srgb, var(--c) 48%, white);
+      box-shadow:
+        0 26px 44px -24px color-mix(in srgb, var(--c) 75%, transparent),
+        0 6px 16px -8px rgba(35, 31, 58, .18),
+        inset 0 0 0 4px #fff;
+    }
+    .cloud-card-inner::before { inset: -8px; border-radius: 64px; opacity: .4; }
+    .cloud-card-symbol {
+      width: 70px; height: 70px; font-size: 1.95rem;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(255,255,255,.5), transparent 46%),
+        linear-gradient(145deg, color-mix(in srgb, var(--c) 82%, white), color-mix(in srgb, var(--c) 88%, #231f3a));
+      box-shadow: 0 12px 22px -10px var(--c), 0 0 0 5px color-mix(in srgb, var(--c) 14%, white), inset 0 -4px 10px rgba(0,0,0,.12);
+    }
+    .cloud-card-text { gap: 7px; font-size: 1.18rem; font-weight: 900; line-height: 1.12; letter-spacing: -.012em; color: #1b1733; }
+    .cloud-card-count {
+      align-self: flex-start; font-family: 'Nunito', sans-serif; font-size: .8rem; font-weight: 800; line-height: 1; letter-spacing: .02em;
+      padding: 5px 11px 5px; border-radius: 999px; opacity: 1;
+      color: color-mix(in srgb, var(--c) 78%, #231f3a); background: color-mix(in srgb, var(--c) 14%, white);
+    }
+    .cloud-card:hover { transform: translate(-50%, -50%) scale(1.06) !important; }
+    .cloud-card:hover .cloud-card-inner {
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 45%, color-mix(in srgb, var(--c) 16%, #ffffff) 100%);
+      border-color: var(--c);
+      box-shadow: 0 34px 54px -24px color-mix(in srgb, var(--c) 85%, transparent), 0 0 0 7px color-mix(in srgb, var(--c) 14%, transparent), inset 0 0 0 4px #fff;
+    }
+    .center-showcase::before {
+      content: ""; position: absolute; inset: -9%; border-radius: 50%; z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(123, 92, 240, .34), rgba(69, 165, 150, .16) 62%, transparent 78%);
+      filter: blur(22px);
+    }
+    .showcase-frame {
+      background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+      box-shadow: 0 44px 80px -34px rgba(74, 48, 190, .7), 0 10px 26px -12px rgba(35, 31, 58, .25), inset 0 1px 0 #fff;
+    }
+    .showcase-frame::before { background: conic-gradient(from 0deg, #7b5cf0, #2fb39f, #ff8f6b, #f6c445, #7b5cf0); opacity: 1; animation-duration: 10s; }
+    .showcase-frame::after { inset: 8px; background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #ffffff 60%, #f3eeff 100%); }
+    .showcase-image { box-shadow: 0 18px 34px -14px rgba(60, 40, 140, .55), 0 0 0 5px #fff, 0 0 0 6px rgba(123, 92, 240, .25); }
+    .showcase-btn { padding: 13px 34px; font-size: 1.02rem; letter-spacing: .03em; box-shadow: 0 14px 28px -10px rgba(123, 92, 240, .95), 0 0 0 5px rgba(255, 255, 255, .9); }
+    @media (max-width: 600px) {
+      .cloud-card { width: min(184px, 46vw); height: 74px; }
+      .cloud-card-inner { padding: 7px 10px 7px 7px; gap: 8px; border-radius: 40px; border-width: 1.5px; box-shadow: 0 16px 28px -18px color-mix(in srgb, var(--c) 75%, transparent), inset 0 0 0 3px #fff; }
+      .cloud-card-symbol { width: 40px; height: 40px; font-size: 1.15rem; box-shadow: 0 8px 14px -8px var(--c), 0 0 0 3px color-mix(in srgb, var(--c) 14%, white); }
+      .cloud-card-text { font-size: .86rem; gap: 4px; }
+      .cloud-card-count { font-size: .68rem; padding: 3px 8px; }
+      .showcase-frame::after { inset: 6px; }
+      .showcase-btn { padding: 9px 22px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
@@ -812,6 +955,7 @@
       <span class="brand-pill">2022–2027</span>
     </div>
     <div class="head-sub">атестаційний реєстр</div>
+    <button class="reg-open" type="button" onclick="openRegistry()"><span class="reg-open-sum">∑</span><span>Повний реєстр<small id="reg-open-count"></small></span></button>
   </header>
 
   <div id="cloud-stage">
@@ -842,73 +986,89 @@
     <div class="drawer-content" id="drawer-body"></div>
   </div>
 
+  <div class="reg-overlay" id="reg-overlay" onclick="closeRegistry()"></div>
+  <section class="reg" id="reg" role="dialog" aria-modal="true" aria-labelledby="reg-title" hidden>
+    <div class="reg-head">
+      <div>
+        <span class="dh-kicker">атестаційний період 2022–2027</span>
+        <h2 id="reg-title">Реєстр сертифікатів</h2>
+      </div>
+      <button class="btn-close" onclick="closeRegistry()" aria-label="Закрити">✕</button>
+    </div>
+    <div class="reg-body" id="reg-body"></div>
+  </section>
+
   <footer>
-    Натисніть на будь-яку <span>плашку категорії</span> для перегляду сертифікатів або скористайтеся кнопкою в центрі
+    Натисніть на будь-яку <span>плашку категорії</span> для перегляду сертифікатів або відкрийте <span>повний реєстр</span> з підсумками годин
   </footer>
 
   <script>
-    const data = {
-      "Фізика": [
-        { date: "30.01.2026", title: "Організація освітнього процесу з фізики та астрономії в умовах реформ НУШ", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/018", hours: "60 год / 1.5 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "14.03.2025", title: "Сучасні цифрові технології в навчанні фізики", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/9105", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "13.05.2026", title: "Тьюторський підхід у надолуженні знань та навичок", organizer: "ГО «Навчай для України»", doc: "№ ТПм 30/18032026", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "16.12.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "№ ТП 18/29102025", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "21.09.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "ТП 23/060925", hours: "15 год / 0.5 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "19.05.2025", title: "Навчання з програми «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "04917", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "15.01.2025", title: "Тьюторинговий catch-up у середній школі", organizer: "ГО «Навчай для України»", doc: "№ 04181", hours: "24 год / 0.8 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "26.11.2024", title: "Тренінг «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 03449", hours: "7.5 год / 0.25 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "23.11.2024", title: "VI Міжнародний Конгрес Тьюторингу", organizer: "International Academy of Tutoring", doc: "No 03332", hours: "13 год / 0.4 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "19.07.2024", title: "Тренінг «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 2470", hours: "43.5 год / 1.45 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "09.05.2024", title: "Тренінг «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 02093", hours: "49.5 год / 1.7 ЄКТС", status: "Потребує перевірки" },
-        { date: "27.08.2025", title: "Вебінар «Як підготуватися до нового навчального року з ШІ»", organizer: "POWERED", doc: "№ 69653-0029", hours: "3 год / 0.1 ЄКТС", status: "Реєстр ЄАС" }
-      ],
-      "Математика": [
-        { date: "17.04.2026", title: "Організація освітнього процесу з математики у 10-11 класах (НУШ)", organizer: "КЗВО «ДАНО» ДОР", doc: "№ ДН 41682253/11446", hours: "60 год / 2 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "09.03.2026", title: "Математики в умовах НУШ 5-6, 7-9 клас", organizer: "Інститут спеціальної педагогіки НАПН", doc: "№ GEN-4594319", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "29.08.2025", title: "Математика (інтегр. курс): компетентнісний підхід у викладанні", organizer: "ТОВ «Генеза»", doc: "№ GEN-4563850", hours: "3 год / 0.1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "13.05.2026", title: "Тьюторський підхід у надолуженні знань та навичок", organizer: "ГО «Навчай для України»", doc: "№ ТПм 30/18032026", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "16.12.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "№ ТП 18/29102025", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "21.09.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "ТП 23/060925", hours: "15 год / 0.5 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "19.05.2025", title: "Навчання з програми «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "04917", hours: "10.5 год / 0.35 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "15.01.2025", title: "Тьюторинговий catch-up у середній школі", organizer: "ГО «Навчай для України»", doc: "№ 04181", hours: "24 год / 0.8 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "23.11.2024", title: "VI Міжнародний Конгрес Тьюторингу", organizer: "International Academy of Tutoring", doc: "No 03332", hours: "13 год / 0.4 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" }
-      ],
-      "Психологічна підготовка": [
-        { date: "08.06.2026", title: "Використання цифрових інструментів для створення комфортного середовища", organizer: "Спільнота вчителів і психологів", doc: "№ DCI-08062026-169", hours: "15 год / 0.5 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "01.02.2025", title: "Навчання технік зцілення для батьків та спеціалістів", organizer: "ГО «ВГЦ «Волонтер»", doc: "№15/0602(2)о", hours: "12 год / 0.4 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "05.04.2024", title: "Онлайн-форум “Розвиток soft skills в сучасній школі”", organizer: "МАН України", doc: "1720723236180082", hours: "12 год / 0.4 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "31.07.2023", title: "Перша психологічна допомога учасникам освітнього процесу", organizer: "HR You", doc: "№ 45202353", hours: "0.1 год / 1 ЄКТС", status: "Реєстр ЄАС" }
-      ],
-      "Інклюзія": [
-        { date: "17.05.2026", title: "Квест-курс «Освіта без дискримінації»", organizer: "ГО «ЕдКемп Україна»", doc: "№ 0042-01496-2026-124797", hours: "30 год / 0.8 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "27.05.2025", title: "Інклюзивна гуманітарна допомога", organizer: "Зрозуміло! / Фонд Східна Європа", doc: "9e74416237204f89a389a457b1a19dd2", hours: "6 год / 0.2 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "07.05.2025", title: "Долаємо гендерні стереотипи", organizer: "ГО \"Ла Страда-Україна\"", doc: "№ 13079-т/2025", hours: "2.7 год / 0.09 ЄКТС", status: "Потребує перевірки" },
-        { date: "18.05.2024", title: "Вебінар \"Гендерна компетентність вчительства\"", organizer: "Центр гендерної культури", doc: "№ ГК-854", hours: "3 год / 0.1 ЄКТС", status: "Потребує перевірки" },
-        { date: "28.01.2022", title: "Базовий курс \"Безбар’єрна грамотність\"", organizer: "Мінцифра \"Дія\"", doc: "# С 0 0 3 7 0 5 0 6 2 3", hours: "6 год / 0.2 ЄКТС", status: "Потребує перевірки" }
-      ],
-      "Медіаосвіта": [
-        { date: "02.10.2026", title: "Цифрова зрілість закладу освіти (SELFIE проєкт)", organizer: "КЗВО «ДАНО» ДОР", doc: "№ ДН 41682253/18808", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "08.08.2026", title: "Інтерактивні робочі аркуші з ШІ: новий методичний рівень", organizer: "Платформа «УМІТИ»", doc: "№ 132687", hours: "2 год / 0.06 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "02.12.2024", title: "Штучний інтелект для занять у школі та позашкіллі", organizer: "МАН України", doc: "№ 011441", hours: "30 год / 1 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "26.09.2024", title: "Zoom-тренінг \"Найкращі віртуальні онлайн-дошки\"", organizer: "Платформа \"Уміти\"", doc: "№ 126680", hours: "2 год / 0.06 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" }
-      ],
-      "Домедична допомога": [
-        { date: "31.07.2023", title: "Онлайн-курс «Перша домедична допомога в умовах надзвичайних ситуацій»", organizer: "HR You", doc: "№ 45202353", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" }
-      ],
-      "Академічна доброчесність": [],
-      "Мовленнєва компетентність": [
-        { date: "17.04.2026", title: "Організація освітнього процесу з математики у 10-11 класах (НУШ)", organizer: "КЗВО «ДАНО» ДОР", doc: "№ ДН 41682253/11446", hours: "60 год / 2 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "09.03.2026", title: "Математики в умовах НУШ 5-6, 7-9 клас", organizer: "Інститут спеціальної педагогіки НАПН", doc: "№ GEN-4594319", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "30.01.2026", title: "Організація освітнього процесу з фізики та астрономії в умовах реформ НУШ", organizer: "КЗВО \"ДАНО\"", doc: "ДН 41682253/018", hours: "60 год / 1.5 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "06.12.2023", title: "Онлайн-курс «Єдина Україна: становлення національної ідентичності»", organizer: "Зрозуміло!", doc: "61ea77f293944749ab9832f41d51d95", hours: "6 год / 0.2 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" }
-      ],
-      "Цифрова компетентність": [
-        { date: "02.10.2026", title: "Цифрова зрілість закладу освіти (SELFIE проєкт)", organizer: "КЗВО «ДАНО» ДОР", doc: "№ ДН 41682253/18808", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "08.08.2026", title: "Інтерактивні робочі аркуші з ШІ: новий методичний рівень", organizer: "Платформа «УМІТИ»", doc: "№ 132687", hours: "2 год / 0.06 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" },
-        { date: "07.07.2024", title: "Тренінг з навчання вчителів тьюторським інструментам («Тьюторинговий catch-up»)", organizer: "ГО «Навчай для України»", doc: "Nº 22.07", hours: "30 год / 1 ЄКТС", status: "Реєстр ЄАС" },
-        { date: "02.12.2024", title: "Штучний інтелект для занять у школі та позашкіллі", organizer: "МАН України", doc: "№ 011441", hours: "30 год / 1 ЄКТС", status: "ПІДТВЕРДЖЕНО наказом № 25-од" }
-      ]
+    const registry = [
+      { date: "17.06.2025", title: "Конгрес з подолання освітніх втрат «Освітній супровід в умовах війни»", organizer: "ГО «Навчай для України»", doc: "№ 0017-163", hours: 7, ects: 0.23, cat: "Математика", status: "eas" },
+      { date: "06.06.2025", title: "Афілійований міні-EdCamp Dnipro «Сильніші разом: освітнє партнерство і взаємодія»", organizer: "ГО «ЕдКемп Україна»", doc: "№ 0247-01337-2025-52699", hours: 9, ects: 0.3, cat: "Психологічна підготовка", status: "ok" },
+      { date: "31.05.2025", title: "Курси для вчителів, які реалізують Державний стандарт у 8 класі (алгебра, геометрія, математика)", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/7778", hours: 30, ects: 1, cat: "Математика", status: "eas" },
+      { date: "24.05.2025", title: "Курси для вчителів, які реалізують Державний стандарт у 8 класі (фізика)", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/6274", hours: 30, ects: 1, cat: "Фізика", status: "eas" },
+      { date: "13.02.2025", title: "Вебінар «Інноватика викладання математики (інтегрований курс) в 8 класі НУШ»", organizer: "ТОВ «Генеза»", doc: "№ GEN-4541121", hours: 2, ects: 0.06, cat: "Математика", status: "eas" },
+      { date: "04.02.2025", title: "Вебінар «Інноватика викладання алгебри та геометрії в 8 класі НУШ»", organizer: "ТОВ «Генеза»", doc: "№ GEN-4536345", hours: 2, ects: 0.06, cat: "Математика", status: "eas" },
+      { date: "20.08.2024", title: "Вебінар «Стратегія освітнього розвитку: методичний супровід вчителів математики в 7 класі НУШ»", organizer: "ТОВ «Генеза»", doc: "№ GEN-4517303", hours: 3, ects: 0.1, cat: "Математика", status: "ok" },
+      { date: "18.05.2024", title: "Національна онлайн-конференція «Дистанційний урок ≠ звичайний урок, тільки онлайн»", organizer: "Освітній центр «Я і моя школа»", doc: "№ DIST-0258", hours: 6, ects: 0.3, cat: "Цифрова компетентність", status: "ok" },
+      { date: "06.05.2024", title: "Вебінар «Викладання фізики в НУШ: дієві інструменти та лайфхаки»", organizer: "ТОВ Видавництво «Ранок»", doc: "№ 7724-9870-7462", hours: 2, ects: 0.06, cat: "Фізика", status: "ok" },
+      { date: "02.12.2023", title: "Курси для вчителів, які реалізують Державний стандарт на адаптаційному циклі (математична галузь)", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/6448", hours: 30, ects: 1, cat: "Математика", status: "eas" },
+      { date: "24.11.2023", title: "Експериментальні фізичні задачі", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/29314", hours: 30, ects: 1, cat: "Фізика", status: "eas" },
+      { date: "17.11.2023", title: "Розвиток ключових умінь XXI століття на уроках природничих, математичних та технологічних дисциплін", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/29525", hours: 30, ects: 1, cat: "Фізика", status: "eas" },
+      { date: "31.08.2023", title: "Тренінг «Інтерактивні сервіси для створення контенту дистанційного уроку»", organizer: "Рівненський ОІППО", doc: "№ УТ 02139765/984-23", hours: 8, ects: 0.27, cat: "Цифрова компетентність", status: "direct" },
+      { date: "18.08.2023", title: "Вебінар «Цікава математика онлайн»", organizer: "Платформа індивідуальної траєкторії (ФОП Богданова О. О.)", doc: "№ В-23-0107", hours: 2, ects: 0.07, cat: "Математика", status: "ok" },
+      { date: "04.08.2023", title: "Онлайн-курс «Шкільне життя онлайн»", organizer: "ГО «Прометеус»", doc: "№ 15db5a4ca1784a01af114919ee5e34b7", hours: 30, ects: 1, cat: "Цифрова компетентність", status: "ok" },
+      { date: "19.05.2023", title: "Оновлення методичного інструментарію учителів інформатики відповідно до сучасних освітніх вимог", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/12453", hours: 30, ects: 1, cat: "Цифрова компетентність", status: "eas" },
+      { date: "21.04.2023", title: "Закони збереження в задачах з фізики", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/10598", hours: 30, ects: 1, cat: "Фізика", status: "eas" },
+      { date: "17.03.2023", title: "Застосування основ програмування на уроках природничо-математичного циклу", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/6314", hours: 60, ects: 2, cat: "Цифрова компетентність", status: "eas" },
+      { date: "03.06.2022", title: "Зміст та організація узагальнюючого повторення з фізики", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/12876", hours: 15, ects: 0.5, cat: "Фізика", status: "eas" },
+      { date: "02.10.2026", title: "Цифрова зрілість закладу освіти (SELFIE проєкт)", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/18808", hours: 30, ects: 1, cat: "Цифрова компетентність", status: "eas" },
+      { date: "08.08.2026", title: "Інтерактивні робочі аркуші з ШІ: новий методичний рівень", organizer: "Центр нової освіти Івана Іванова / платформа «УМІТИ»", doc: "№ 132687", hours: 2, ects: 0.06, cat: "Цифрова компетентність", status: "ok" },
+      { date: "08.06.2026", title: "Використання цифрових інструментів для створення комфортного та інтерактивного освітнього середовища", organizer: "Спільнота сучасних учителів і психологів", doc: "№ DCI-08062026-169", hours: 15, ects: 0.5, cat: "Психологічна підготовка", status: "ok" },
+      { date: "17.05.2026", title: "Квест-курс «Освіта без дискримінації»", organizer: "ГО «ЕдКемп Україна»", doc: "№ 0042-01496-2026-124797", hours: 30, ects: 1, cat: "Інклюзія", status: "ok" },
+      { date: "13.05.2026", title: "Тьюторський підхід у надолуженні знань та навичок", organizer: "ГО «Навчай для України»", doc: "№ ТПм 30/18032026", hours: 10.5, ects: 0.35, cat: "Математика", status: "eas" },
+      { date: "17.04.2026", title: "Організація освітнього процесу з математики у 10-11 класах (профільний рівень)", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/11446", hours: 60, ects: 2, cat: "Математика", status: "eas" },
+      { date: "09.03.2026", title: "Математики в умовах НУШ 5-6, 7-9 клас", organizer: "ТОВ «Генеза» / Інститут спеціальної педагогіки НАПН", doc: "№ GEN-4594319", hours: 30, ects: 1, cat: "Математика", status: "eas" },
+      { date: "30.01.2026", title: "Організація освітнього процесу з фізики та астрономії в умовах реформ НУШ", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/018", hours: 60, ects: 2, cat: "Фізика", status: "eas" },
+      { date: "16.12.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "№ ТП 18/29102025", hours: 10.5, ects: 0.35, cat: "Математика", status: "eas" },
+      { date: "21.09.2025", title: "Тренінг «Тьюторський підхід у надолуженні знань та навичок»", organizer: "ГО «Навчай для України»", doc: "№ ТП 23/060925", hours: 15, ects: 0.5, cat: "Математика", status: "eas" },
+      { date: "29.08.2025", title: "Математика (інтегр. курс): компетентнісний підхід у викладанні", organizer: "ТОВ «Генеза»", doc: "№ GEN-4563850", hours: 3, ects: 0.1, cat: "Математика", status: "eas" },
+      { date: "27.08.2025", title: "Вебінар «Як підготуватися до нового навчального року з ШІ»", organizer: "POWERED", doc: "№ 69653-0029", hours: 3, ects: 0.1, cat: "Фізика", status: "eas" },
+      { date: "27.05.2025", title: "Інклюзивна гуманітарна допомога", organizer: "Платформа «Зрозуміло!»", doc: "№ 9e74416237204f89a389a457b1a19dd2", hours: 6, ects: 0.2, cat: "Інклюзія", status: "eas" },
+      { date: "19.05.2025", title: "Навчання з програми «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 04917", hours: 10.5, ects: 0.35, cat: "Математика", status: "eas" },
+      { date: "14.03.2025", title: "Сучасні цифрові технології в навчанні фізики", organizer: "КЗВО «ДАНО»", doc: "№ ДН 41682253/9105", hours: 30, ects: 1, cat: "Фізика", status: "eas" },
+      { date: "01.02.2025", title: "Навчання технік зцілення для батьків та спеціалістів", organizer: "ГО «ВГЦ «Волонтер»", doc: "№ 15/0602(2)о", hours: 12, ects: 0.4, cat: "Психологічна підготовка", status: "ok" },
+      { date: "15.01.2025", title: "Тьюторинговий catch-up у середній школі", organizer: "ГО «Навчай для України»", doc: "№ 04181", hours: 24, ects: 0.8, cat: "Математика", status: "eas" },
+      { date: "02.12.2024", title: "Штучний інтелект для занять у школі та позашкіллі", organizer: "МОН / НАН / МАН України", doc: "№ 011528", hours: 30, ects: 1, cat: "Медіаосвіта", status: "ok" },
+      { date: "26.11.2024", title: "Тренінг «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 03449", hours: 7.5, ects: 0.25, cat: "Фізика", status: "eas" },
+      { date: "23.11.2024", title: "VI Міжнародний Конгрес Тьюторингу", organizer: "International Academy of Tutoring", doc: "№ 03332", hours: 13, ects: 0.4, cat: "Математика", status: "ok" },
+      { date: "26.09.2024", title: "Zoom-тренінг «Найкращі віртуальні онлайн-дошки»", organizer: "Платформа «Уміти»", doc: "№ 126680", hours: 2, ects: 0.06, cat: "Медіаосвіта", status: "ok" },
+      { date: "19.07.2024", title: "Тренінг «Вчитель з тьюторськими компетенціями»", organizer: "ГО «Навчай для України»", doc: "№ 2470", hours: 43.5, ects: 1.45, cat: "Фізика", status: "eas" },
+      { date: "07.07.2024", title: "Тренінг з навчання вчителів тьюторським інструментам («ТЬЮТОРІУМ»)", organizer: "ГО «Навчай для України»", doc: "№ 2207", hours: 30, ects: 1, cat: "Цифрова компетентність", status: "eas" },
+      { date: "05.04.2024", title: "Онлайн-форум «Розвиток soft skills в сучасній школі»", organizer: "МАН України", doc: "№ 1720723236180082", hours: 12, ects: 0.4, cat: "Психологічна підготовка", status: "ok" },
+      { date: "28.12.2023", title: "Онлайн-курс «Єдина Україна: становлення національної ідентичності»", organizer: "Платформа «Зрозуміло!»", doc: "№ c61ea77f293944749ab9832f41d51d95", hours: 6, ects: 0.2, cat: "Мовленнєва компетентність", status: "ok" },
+      { date: "31.07.2023", title: "Перша психологічна допомога під час та після війни", organizer: "HR You", doc: "№ 45202353", hours: 30, ects: 1, cat: "Психологічна підготовка", status: "eas" },
+    ];
+
+    const dateKey = it => it.date.slice(6) + it.date.slice(3, 5) + it.date.slice(0, 2);
+    registry.sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+
+    const STATUS = {
+      ok:   { label: "Педрада 27.08.2026, протокол № 1 · наказ № 25-од від 28.08.2026", short: "Педрада 27.08.2026 · наказ № 25-од", cls: "status-ok" },
+      direct: { label: "Зараховано напряму · наказ № 25-од від 28.08.2026", short: "Напряму · наказ № 25-од", cls: "status-ok" },
+      eas:  { label: "Реєстр ЄАС", short: "Реєстр ЄАС", cls: "status-info" },
+      wait: { label: "Очікує визнання педрадою", short: "Очікує визнання", cls: "status-wait" }
     };
+    const CAT_ORDER = ["Фізика", "Математика", "Цифрова компетентність", "Психологічна підготовка", "Медіаосвіта", "Інклюзія", "Мовленнєва компетентність"];
+    const num = n => String(Math.round(n * 100) / 100).replace('.', ',');
+    const hoursText = it => `${num(it.hours)} год / ${num(it.ects)} ЄКТС`;
+    const yearOf = it => it.date.slice(6);
+
+    /* кожен документ належить рівно до одного напряму */
+    const data = {};
+    CAT_ORDER.forEach(c => { data[c] = []; });
+    registry.forEach(it => { data[it.cat].push(it); });
 
     const categories = [
       { name: "Фізика", color: "#3b8fd9", symbol: "ħ" },
@@ -917,9 +1077,7 @@
       { name: "Психологічна<br>підготовка", rawName: "Психологічна підготовка", color: "#d98a2b", symbol: "ψ" },
       { name: "Медіаосвіта", color: "#9a5ce0", symbol: "λ" },
       { name: "Інклюзія", color: "#45a596", symbol: "∪" },
-      { name: "Мовленнєва<br>компетентність", rawName: "Мовленнєва компетентність", color: "#6a63e6", symbol: "Ω" },
-      { name: "Академічна<br>доброчесність", rawName: "Академічна доброчесність", color: "#2f9c8c", symbol: "≡" },
-      { name: "Домедична<br>допомога", rawName: "Домедична допомога", color: "#ef826f", symbol: "+" }
+      { name: "Мовленнєва<br>компетентність", rawName: "Мовленнєва компетентність", color: "#6a63e6", symbol: "Ω" }
     ];
 
     function docsWord(n) {
@@ -942,9 +1100,9 @@
       const centerY = h / 2;
 
       const isNarrow = w < 600;
-      const cardW = isNarrow ? Math.min(170, w * 0.42) : 232;
-      const rx = isNarrow ? (w - cardW) / 2 - 6 : Math.min(w * 0.40, 470);
-      const ry = isNarrow ? h * 0.43 - 30 : Math.min(h * 0.38, 260);
+      const cardW = isNarrow ? Math.min(184, w * 0.46) : 280;
+      const rx = isNarrow ? (w - cardW) / 2 - 6 : Math.min(w * 0.395, 500);
+      const ry = isNarrow ? h * 0.43 - 30 : Math.min(h * 0.385, 285);
 
       categories.forEach((cat, idx) => {
         const card = document.createElement('div');
@@ -983,9 +1141,10 @@
         if (isNarrow) {
           // на телефоні — акуратні ряди над і під галереєю
           const slots = [
-            [0.27, 50], [0.73, 50], [0.27, 122], [0.73, 122], [0.5, 194],
+            [0.26, 54], [0.74, 54], [0.26, 138], [0.74, 138], [0.5, 222],
             [0.27, -124], [0.73, -124], [0.27, -52], [0.73, -52]
           ];
+          if (categories.length <= 7) { slots[5] = [0.26, -58]; slots[6] = [0.74, -58]; }
           const [fx, fy] = slots[idx] || [0.5, centerY];
           x = w * fx;
           y = fy >= 0 ? fy : h + fy;
@@ -1170,7 +1329,7 @@
         body.innerHTML = '<div class="empty-note"><b>скоро тут буде…</b>Записи у цій категорії знаходяться на стадії опрацювання.</div>';
       } else {
         items.forEach((item, i) => {
-          const isOk = (item.status || "").includes('ПІДТВЕРДЖЕНО');
+          const st = STATUS[item.status] || STATUS.eas;
           const parts = (item.date || '').split('.');
           const day = parts.length === 3 ? `${parts[0]}.${parts[1]}` : item.date;
           const year = parts.length === 3 ? parts[2] : '';
@@ -1185,11 +1344,11 @@
             <div class="cert-body">
               <div class="cert-card-title">${item.title}</div>
               <div class="cert-card-info">
-                <div class="cert-row"><i>обсяг</i><span>${item.hours}</span></div>
+                <div class="cert-row"><i>обсяг</i><span>${hoursText(item)}</span></div>
                 <div class="cert-row"><i>організатор</i><span>${item.organizer}</span></div>
                 <div class="cert-row"><i>документ</i><span>${item.doc}</span></div>
               </div>
-              <div class="badge-status ${isOk ? 'status-ok' : 'status-info'}">${item.status}</div>
+              <div class="badge-status ${st.cls}">${st.label}</div>
             </div>
           `;
           body.appendChild(card);
@@ -1200,6 +1359,77 @@
       drawer.classList.add('open');
       overlay.classList.add('open');
     }
+
+    function buildRegistry() {
+      const sum = list => ({ n: list.length, h: list.reduce((a, x) => a + x.hours, 0), e: list.reduce((a, x) => a + x.ects, 0),
+        hOk: list.filter(x => x.status !== 'wait').reduce((a, x) => a + x.hours, 0) });
+      const total = sum(registry);
+      const years = [...new Set(registry.map(yearOf))].sort().reverse();
+      const maxY = Math.max(...years.map(y => sum(registry.filter(x => yearOf(x) === y)).h));
+      const maxC = Math.max(...CAT_ORDER.map(c => sum(data[c]).h));
+      const colorOf = c => (categories.find(k => (k.rawName || k.name) === c) || {}).color || '#7b5cf0';
+      const bar = (label, t, max, color) => `
+        <div class="reg-bar" style="--c:${color}">
+          <span class="reg-bar-label">${label}</span>
+          <span class="reg-bar-track"><i style="width:${max ? Math.max(t.h / max * 100, t.h ? 2 : 0) : 0}%"></i></span>
+          <span class="reg-bar-val">${t.n ? `<b>${num(t.h)}</b> год · ${num(t.e)} ЄКТС · ${t.n} ${docsWord(t.n)}` : '<em>немає документів</em>'}</span>
+        </div>`;
+      const byStatus = k => sum(registry.filter(x => x.status === k));
+      let rows = '', n = 0;
+      years.forEach(y => {
+        const list = registry.filter(x => yearOf(x) === y), t = sum(list);
+        rows += `<tr class="reg-year"><th colspan="7" scope="colgroup"><span>${y}</span> ${t.n} ${docsWord(t.n)} · ${num(t.h)} год · ${num(t.e)} ЄКТС</th></tr>`;
+        list.forEach(it => {
+          const st = STATUS[it.status];
+          rows += `<tr style="--c:${colorOf(it.cat)}">
+            <td class="r-n" data-l="№">${++n}</td>
+            <td class="r-date" data-l="Дата">${it.date}</td>
+            <td class="r-title"><b>${it.title}</b><span>${it.organizer}</span></td>
+            <td class="r-doc" data-l="Документ">${it.doc}</td>
+            <td class="r-cat" data-l="Напрям"><i></i>${it.cat}</td>
+            <td class="r-h" data-l="Обсяг"><b>${num(it.hours)}</b> год<span>${num(it.ects)} ЄКТС</span></td>
+            <td class="r-st" data-l="Статус"><span class="badge-status ${st.cls}">${st.short}</span></td>
+          </tr>`;
+        });
+      });
+      document.getElementById('reg-body').innerHTML = `
+        <div class="reg-kpis">
+          <div class="reg-kpi main"><b>${total.n}</b><span>${docsWord(total.n)}, кожен в одному напрямі</span></div>
+          <div class="reg-kpi main"><b>${num(total.h)}</b><span>годин · ${num(total.e)} ЄКТС</span></div>
+          ${['ok', 'direct', 'eas', 'wait'].filter(k => byStatus(k).n).map(k => { const t = byStatus(k); return `<div class="reg-kpi"><span class="badge-status ${STATUS[k].cls}">${STATUS[k].label}</span><span><b>${t.n}</b> ${docsWord(t.n)} · <b>${num(t.h)}</b> год</span></div>`; }).join('')}
+        </div>
+        <div class="reg-sums">
+          <div class="reg-sum"><h3>Години за роками</h3>${years.map(y => bar(y, sum(registry.filter(x => yearOf(x) === y)), maxY, '#7b5cf0')).join('')}</div>
+          <div class="reg-sum"><h3>Години за напрямами</h3>${CAT_ORDER.map(c => bar(c, sum(data[c]), maxC, colorOf(c))).join('')}</div>
+        </div>
+        <div class="reg-table-wrap">
+          <table class="reg-table">
+            <thead><tr><th>№</th><th>Дата</th><th>Назва та організатор</th><th>Документ</th><th>Напрям</th><th>Обсяг</th><th>Статус</th></tr></thead>
+            <tbody>${rows}</tbody>
+            <tfoot><tr><th colspan="5" scope="row">Усього: ${total.n} ${docsWord(total.n)}</th><th colspan="2">${num(total.h)} год · ${num(total.e)} ЄКТС</th></tr></tfoot>
+          </table>
+        </div>
+        <p class="reg-note">1 кредит ЄКТС = 30 годин. Години, кредити, номери й дати звірено з оригіналами сертифікатів; де оригіналу не було — за реєстром ЄАС.</p>`;
+      document.getElementById('reg-open-count').textContent = `${total.n} ${docsWord(total.n)} · ${num(total.h)} год`;
+    }
+
+    function openRegistry() {
+      closeDrawer();
+      const reg = document.getElementById('reg');
+      reg.hidden = false;
+      document.getElementById('reg-body').scrollTop = 0;
+      requestAnimationFrame(() => { reg.classList.add('open'); document.getElementById('reg-overlay').classList.add('open'); });
+      reg.querySelector('.btn-close').focus();
+    }
+
+    function closeRegistry() {
+      const reg = document.getElementById('reg');
+      reg.classList.remove('open');
+      document.getElementById('reg-overlay').classList.remove('open');
+      setTimeout(() => { if (!reg.classList.contains('open')) reg.hidden = true; }, 450);
+    }
+
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeRegistry(); closeDrawer(); } });
 
     function closeDrawer() {
       document.getElementById('drawer').classList.remove('open');
@@ -1219,7 +1449,7 @@
         'x = (−b ± √D) / 2a', 'F = G·m₁m₂/r²', 'S = πr²', 'Q = cmΔt', 'f′(x)', 'φ = (1+√5)/2',
         'pV = νRT', 'n = c / v', 'log₂ 8 = 3', 'E = hν', '∮ B·dl = μ₀I', 'cos 60° = ½'
       ];
-      const palette = ['123, 92, 240', '69, 165, 150', '239, 130, 111', '106, 99, 230', '217, 138, 43'];
+      const palette = ['98, 64, 226', '24, 136, 118', '222, 84, 62', '72, 64, 214', '190, 108, 12'];
 
       let W = 0, H = 0, dpr = 1, items = [], mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -1241,7 +1471,7 @@
           vr: (Math.random() - .5) * 0.0006,
           color: palette[i % palette.length],
           phase: Math.random() * Math.PI * 2,
-          alpha: 0.14 + Math.random() * 0.16
+          alpha: 0.17 + Math.random() * 0.12
         }));
       }
 
@@ -1252,7 +1482,7 @@
 
       function drawGrid() {
         ctx.save();
-        ctx.fillStyle = 'rgba(123, 92, 240, 0.10)';
+        ctx.fillStyle = 'rgba(98, 64, 226, 0.18)';
         const step = 32;
         for (let x = step / 2; x < W; x += step) {
           for (let y = step / 2; y < H; y += step) {
@@ -1264,9 +1494,9 @@
 
       function drawWaves(t) {
         const waves = [
-          { amp: 26, len: 0.006, speed: 0.00035, y: H * 0.78, color: 'rgba(123, 92, 240, 0.16)' },
-          { amp: 18, len: 0.009, speed: -0.0005, y: H * 0.82, color: 'rgba(69, 165, 150, 0.18)' },
-          { amp: 34, len: 0.004, speed: 0.00025, y: H * 0.22, color: 'rgba(239, 130, 111, 0.12)' }
+          { amp: 26, len: 0.006, speed: 0.00035, y: H * 0.78, color: 'rgba(98, 64, 226, 0.36)' },
+          { amp: 18, len: 0.009, speed: -0.0005, y: H * 0.82, color: 'rgba(24, 136, 118, 0.36)' },
+          { amp: 34, len: 0.004, speed: 0.00025, y: H * 0.22, color: 'rgba(222, 84, 62, 0.30)' }
         ];
         waves.forEach(wv => {
           ctx.beginPath();
@@ -1275,7 +1505,7 @@
             x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.strokeStyle = wv.color;
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 2;
           ctx.stroke();
         });
       }
@@ -1299,11 +1529,11 @@
           }
           const px = it.x - mouse.x * 40 * it.depth;
           const py = it.y - mouse.y * 30 * it.depth;
-          const pulse = 0.75 + 0.25 * Math.sin((t || 0) * 0.0008 + it.phase);
+          const pulse = 0.85 + 0.15 * Math.sin((t || 0) * 0.0008 + it.phase);
           ctx.save();
           ctx.translate(px, py);
           ctx.rotate(it.rot);
-          ctx.font = `italic ${Math.round(it.size * it.depth + 6)}px 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif`;
+          ctx.font = `italic ${Math.round(it.size * it.depth + 5)}px 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif`;
           ctx.fillStyle = `rgba(${it.color}, ${it.alpha * pulse})`;
           ctx.fillText(it.text, 0, 0);
           ctx.restore();
@@ -1319,6 +1549,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       buildCloud();
+      buildRegistry();
       startRandomShowcase();
       startFormulaBackground();
     });
